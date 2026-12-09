@@ -293,9 +293,7 @@
       "resultado": "A",
       "diferencia": 18,
       "figura": "Facchina"
-    }
-  ],
-  "proximos": [
+    },
     {
       "fecha": "2026-12-09",
       "sede": "Fútbol Noble",
@@ -320,9 +318,12 @@
             "Juanse"
           ]
         }
-      ]
+      ],
+      "resultado": "A",
+      "diferencia": 19
     }
   ],
+  "proximos": [],
   "suspendidas": [
     {
       "fecha": "2026-11-25",
