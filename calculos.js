@@ -46,8 +46,12 @@ function numerarFechas(partidos) {
 // Fecha de oro: cada `oroCada` fechas jugadas, los puntos valen doble
 const oroCadaDe = (data) => Number(data.temporada && data.temporada.oroCada) || 0;
 
+// Ciclo de oro: cuenta todas las fechas programadas, jugadas o suspendidas.
+// Si la de oro se suspende, se pierde y la próxima es N fechas después.
+const cicloDe = (data) => numerarFechas([...data.partidos, ...suspendidasDe(data), ...(data.proximos || [])]);
+
 // `oro: false` (o `true`) en un partido o próximo pisa la regla de cada N fechas
-function esFechaDeOro(data, fecha, n) {
+function esFechaDeOro(data, fecha, n = cicloDe(data).get(fecha)) {
   const marcada = [...data.partidos, ...(data.proximos || [])]
     .find((p) => p.fecha === fecha && typeof p.oro === 'boolean');
   if (marcada) return marcada.oro;
@@ -57,7 +61,8 @@ function esFechaDeOro(data, fecha, n) {
 
 function fechasDeOroDe(data) {
   const oro = new Set();
-  for (const [fecha, n] of numerarFechas(data.partidos)) if (esFechaDeOro(data, fecha, n)) oro.add(fecha);
+  const ciclo = cicloDe(data);
+  for (const fecha of numerarFechas(data.partidos).keys()) if (esFechaDeOro(data, fecha, ciclo.get(fecha))) oro.add(fecha);
   return oro;
 }
 

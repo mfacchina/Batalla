@@ -79,11 +79,16 @@ function renderProximaOro(data) {
   const cada = oroCadaDe(data);
   if (!cada || temporadaTerminada(data)) return;
   const jugadas = numerarFechas(data.partidos).size;
-  // Las próximas ya cargadas pueden venir marcadas como no oro: se salta a la siguiente
-  const fechaDe = new Map([...numerarFechas([...data.partidos, ...proximosDe(data)])].map(([f, n]) => [n, f]));
-  let proxima = jugadas + 1;
-  while (!(fechaDe.has(proxima) ? esFechaDeOro(data, fechaDe.get(proxima), proxima) : proxima % cada === 0)) proxima++;
-  const faltan = proxima - jugadas;
+  // El ciclo de oro cuenta también las suspendidas; la Fecha N mostrada cuenta solo las jugadas
+  const pasadas = numerarFechas([...data.partidos, ...suspendidasDe(data)]).size;
+  const proximas = proximosDe(data);
+  let faltan = 1;
+  while (faltan < 100) {
+    const p = proximas[faltan - 1];
+    if (p ? esFechaDeOro(data, p.fecha) : (pasadas + faltan) % cada === 0) break;
+    faltan++;
+  }
+  const proxima = jugadas + faltan;
   const el = $('#prox-oro');
   el.innerHTML = faltan === 1
     ? `⭐ <b>¡La próxima es fecha de oro!</b> (Fecha ${proxima}) · puntos x2`
@@ -382,7 +387,7 @@ function tarjetaProximo(data, p, k) {
   const dias = diasHasta(p.fecha);
   const cuando = dias === 0 ? '¡Hoy!' : dias === 1 ? 'Mañana' : dias > 1 ? `Faltan ${dias} días` : 'Esperando resultado';
   const n = numerarFechas([...data.partidos, ...proximosDe(data)]).get(p.fecha);
-  const esOro = esFechaDeOro(data, p.fecha, n);
+  const esOro = esFechaDeOro(data, p.fecha);
   const [a, b] = equiposProximo(data, p);
   const equipoHtml = (e, letra) => `
     <div class="equipo">
@@ -442,11 +447,12 @@ function tarjetaSuspendida(s, k) {
         ${s.nota ? `<span class="nota">${esc(s.nota)}</span>` : ''}
       </header>
       <div class="suspendida__body">
-        <div>
+        ${!anotados.length && !(s.bajas || []).length ? '<p class="suspendida__nota">No se juntaron los 10: no se jugó.</p>' : ''}
+        ${anotados.length ? `<div>
           <h3>🙋 Presentes (${anotados.length})</h3>
           <p class="suspendida__nota">Se anotaron: suman asistencia, sin puntos.</p>
           <ul>${anotados.map(nombreHtml).join('')}</ul>
-        </div>
+        </div>` : ''}
         ${(s.bajas || []).length ? `
         <div>
           <h3>🟨 Baja tarde · W.O.</h3>

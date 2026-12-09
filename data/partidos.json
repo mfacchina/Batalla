@@ -299,7 +299,6 @@
     {
       "fecha": "2026-12-09",
       "sede": "Fútbol Noble",
-      "oro": false,
       "equipos": [
         {
           "nombre": "Team Bau",
@@ -324,6 +323,17 @@
       ]
     }
   ],
-  "suspendidas": [],
+  "suspendidas": [
+    {
+      "fecha": "2026-11-25",
+      "anotados": [],
+      "nota": "Suspendida"
+    },
+    {
+      "fecha": "2026-12-02",
+      "anotados": [],
+      "nota": "Suspendida"
+    }
+  ],
   "historial": []
 }

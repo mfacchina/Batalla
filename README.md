@@ -15,9 +15,9 @@ Cada jugador suma los puntos de su equipo en cada partido que juega.
 **Índice Batalla = promedio de puntos × √asistencia** (asistencia = fechas jugadas ÷ fechas totales).
 Orden de la tabla: índice → partidos jugados → puntos → diferencia de gol.
 
-**Fechas de oro:** cada `temporada.oroCada` fechas jugadas (hoy 3: la 3ª, 6ª, 9ª…) los puntos
-valen doble (la DG no). Las fechas se numeran por orden de fecha entre las que tienen partido,
-así que una semana sin partido no cuenta. La página anuncia la próxima arriba de la tabla.
+**Fechas de oro:** cada `temporada.oroCada` fechas programadas, jugadas o suspendidas (hoy 3: la 3ª, 6ª, 9ª…), los puntos
+valen doble (la DG no). Una semana en la que no se programa partido no cuenta; una suspendida sí.
+La página anuncia la próxima arriba de la tabla.
 Para pisar la regla en una fecha puntual, agregar `"oro": false` (o `"oro": true`) al partido o al próximo.
 
 ## Arquitectura
@@ -146,7 +146,7 @@ Agregar un objeto a `suspendidas`:
 
 - `anotados`: quedan como presentes (suman asistencia, no puntos ni PJ).
 - `bajas`: baja tarde sin reemplazo → pierde 3-0 (1 PJ, 0 pts, −3 DG), sin asistencia y con una amonestación 🟨.
-- Las suspendidas no cuentan para numerar fechas ni para las fechas de oro.
+- Las suspendidas no cuentan para numerar fechas ("Fecha N"), pero sí para el ciclo de oro: si la de oro se suspende, se pierde y la próxima es `oroCada` fechas después.
 
 ## Fotos
 
