@@ -46,11 +46,18 @@ function numerarFechas(partidos) {
 // Fecha de oro: cada `oroCada` fechas jugadas, los puntos valen doble
 const oroCadaDe = (data) => Number(data.temporada && data.temporada.oroCada) || 0;
 
-function fechasDeOroDe(data) {
+// `oro: false` (o `true`) en un partido o próximo pisa la regla de cada N fechas
+function esFechaDeOro(data, fecha, n) {
+  const marcada = [...data.partidos, ...(data.proximos || [])]
+    .find((p) => p.fecha === fecha && typeof p.oro === 'boolean');
+  if (marcada) return marcada.oro;
   const cada = oroCadaDe(data);
+  return Boolean(cada) && n % cada === 0;
+}
+
+function fechasDeOroDe(data) {
   const oro = new Set();
-  if (!cada) return oro;
-  for (const [fecha, n] of numerarFechas(data.partidos)) if (n % cada === 0) oro.add(fecha);
+  for (const [fecha, n] of numerarFechas(data.partidos)) if (esFechaDeOro(data, fecha, n)) oro.add(fecha);
   return oro;
 }
 

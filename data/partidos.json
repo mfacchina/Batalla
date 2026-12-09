@@ -143,8 +143,8 @@
       "nombre": "Bau"
     },
     {
-      "jugador": "Manuel Romero",
-      "nombre": "Romero"
+      "jugador": "Facchina",
+      "nombre": "Facchina"
     }
   ],
   "partidos": [
@@ -295,7 +295,35 @@
       "figura": "Facchina"
     }
   ],
-  "proximos": [],
+  "proximos": [
+    {
+      "fecha": "2026-12-09",
+      "sede": "Fútbol Noble",
+      "oro": false,
+      "equipos": [
+        {
+          "nombre": "Team Bau",
+          "jugadores": [
+            "Bau",
+            "Bona",
+            "Matias Balanho",
+            "Manuel Romero",
+            "Viegas"
+          ]
+        },
+        {
+          "nombre": "Team Facchi",
+          "jugadores": [
+            "Facchina",
+            "Mingro",
+            "Manuco",
+            "Mona",
+            "Juanse"
+          ]
+        }
+      ]
+    }
+  ],
   "suspendidas": [],
   "historial": []
 }

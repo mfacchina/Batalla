@@ -18,6 +18,7 @@ Orden de la tabla: índice → partidos jugados → puntos → diferencia de gol
 **Fechas de oro:** cada `temporada.oroCada` fechas jugadas (hoy 3: la 3ª, 6ª, 9ª…) los puntos
 valen doble (la DG no). Las fechas se numeran por orden de fecha entre las que tienen partido,
 así que una semana sin partido no cuenta. La página anuncia la próxima arriba de la tabla.
+Para pisar la regla en una fecha puntual, agregar `"oro": false` (o `"oro": true`) al partido o al próximo.
 
 ## Arquitectura
 

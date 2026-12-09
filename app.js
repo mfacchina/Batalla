@@ -79,7 +79,10 @@ function renderProximaOro(data) {
   const cada = oroCadaDe(data);
   if (!cada || temporadaTerminada(data)) return;
   const jugadas = numerarFechas(data.partidos).size;
-  const proxima = (Math.floor(jugadas / cada) + 1) * cada;
+  // Las próximas ya cargadas pueden venir marcadas como no oro: se salta a la siguiente
+  const fechaDe = new Map([...numerarFechas([...data.partidos, ...proximosDe(data)])].map(([f, n]) => [n, f]));
+  let proxima = jugadas + 1;
+  while (!(fechaDe.has(proxima) ? esFechaDeOro(data, fechaDe.get(proxima), proxima) : proxima % cada === 0)) proxima++;
   const faltan = proxima - jugadas;
   const el = $('#prox-oro');
   el.innerHTML = faltan === 1
@@ -379,8 +382,7 @@ function tarjetaProximo(data, p, k) {
   const dias = diasHasta(p.fecha);
   const cuando = dias === 0 ? '¡Hoy!' : dias === 1 ? 'Mañana' : dias > 1 ? `Faltan ${dias} días` : 'Esperando resultado';
   const n = numerarFechas([...data.partidos, ...proximosDe(data)]).get(p.fecha);
-  const cada = oroCadaDe(data);
-  const esOro = cada && n % cada === 0;
+  const esOro = esFechaDeOro(data, p.fecha, n);
   const [a, b] = equiposProximo(data, p);
   const equipoHtml = (e, letra) => `
     <div class="equipo">
