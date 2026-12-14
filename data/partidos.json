@@ -81,12 +81,6 @@
       "desc": "Le dio a Pipi su primera victoria de la temporada (Fecha 5)"
     }
   ],
-  "flyer": {
-    "src": "fotos/flyers/fecha-5-resultado.webp",
-    "ancho": 1100,
-    "alto": 1375,
-    "alt": "Fecha 5: goleada histórica +18. Team Bau no tuvo piedad: Bona francotirador, Bau con un pato K.O., Facchina con la medalla de figura, Pipi llorando de alegría y Mona cargando a Juanse mientras pisa una cabra."
-  },
   "galeria": [
     {
       "fecha": "2026-10-28",
@@ -139,12 +133,12 @@
   ],
   "capitanes": [
     {
-      "jugador": "Bau",
-      "nombre": "Bau"
+      "jugador": "Mona",
+      "nombre": "Mona"
     },
     {
-      "jugador": "Facchina",
-      "nombre": "Facchina"
+      "jugador": "Juanse",
+      "nombre": "Juanse"
     }
   ],
   "partidos": [
@@ -324,7 +318,33 @@
       "figura": "Bau"
     }
   ],
-  "proximos": [],
+  "proximos": [
+    {
+      "fecha": "2026-12-16",
+      "equipos": [
+        {
+          "nombre": "Team Mona",
+          "jugadores": [
+            "Mona",
+            "Bona",
+            "Manuco",
+            "Pipi",
+            "Viegas"
+          ]
+        },
+        {
+          "nombre": "Team Juanse",
+          "jugadores": [
+            "Juanse",
+            "Bau",
+            "Guido Ramirez",
+            "Manuel Romero",
+            "Facchina"
+          ]
+        }
+      ]
+    }
+  ],
   "suspendidas": [
     {
       "fecha": "2026-11-25",
