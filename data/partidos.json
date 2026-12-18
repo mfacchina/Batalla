@@ -316,9 +316,7 @@
       "resultado": "A",
       "diferencia": 19,
       "figura": "Bau"
-    }
-  ],
-  "proximos": [
+    },
     {
       "fecha": "2026-12-16",
       "equipos": [
@@ -342,9 +340,12 @@
             "Facchina"
           ]
         }
-      ]
+      ],
+      "resultado": "B",
+      "diferencia": 9
     }
   ],
+  "proximos": [],
   "suspendidas": [
     {
       "fecha": "2026-11-25",
